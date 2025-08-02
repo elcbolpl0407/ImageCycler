@@ -311,20 +311,13 @@ export default function Home() {
 
       {/* Top Controls */}
       <div className="absolute top-0 left-0 right-0 z-20 p-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-start">
           {/* Logo and Title */}
           <div className="flex items-center space-x-3 glass-morphism rounded-xl px-4 py-2">
             <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
               <Eye className="text-white w-4 h-4" />
             </div>
             <h1 className="text-white font-semibold text-lg">VisioSphere</h1>
-          </div>
-
-          {/* Image Counter */}
-          <div className="glass-morphism rounded-xl px-4 py-2 text-white">
-            <span className="text-sm opacity-80">
-              {currentIndex + 1} / {SAMPLE_IMAGES.length}
-            </span>
           </div>
         </div>
       </div>
