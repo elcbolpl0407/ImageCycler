@@ -41,6 +41,17 @@ const SAMPLE_IMAGES: ImageData[] = [
   },
   {
     id: '3',
+    url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2940&h=1960',
+    alt: 'Aurora borealis',
+    filename: 'aurora-borealis.jpg',
+    dimensions: '2940 × 1960',
+    fileSize: '1.9 MB',
+    format: 'JPEG',
+    dateTaken: 'December 10, 2023',
+    description: 'The magnificent aurora borealis dancing across a starry night sky, creating ribbons of green and blue light.'
+  },
+  {
+    id: '4',
     url: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2940&h=1960',
     alt: 'Dense green forest',
     filename: 'forest-landscape.jpg',
@@ -51,7 +62,7 @@ const SAMPLE_IMAGES: ImageData[] = [
     description: 'A dense green forest with tall trees creating a misty, ethereal atmosphere in the early morning light.'
   },
   {
-    id: '4',
+    id: '5',
     url: 'https://images.unsplash.com/photo-1547036967-23d11aacaee0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2940&h=1960',
     alt: 'Desert landscape with golden dunes',
     filename: 'desert-dunes.jpg',
@@ -62,7 +73,7 @@ const SAMPLE_IMAGES: ImageData[] = [
     description: 'Golden sand dunes stretching endlessly under a clear blue sky, showcasing the beauty of desert landscapes.'
   },
   {
-    id: '5',
+    id: '6',
     url: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2940&h=1960',
     alt: 'Urban cityscape at night',
     filename: 'city-skyline.jpg',
@@ -71,17 +82,6 @@ const SAMPLE_IMAGES: ImageData[] = [
     format: 'JPEG',
     dateTaken: 'March 25, 2024',
     description: 'A vibrant urban cityscape at night with illuminated skyscrapers creating a dazzling display of lights.'
-  },
-  {
-    id: '6',
-    url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2940&h=1960',
-    alt: 'Aurora borealis',
-    filename: 'aurora-borealis.jpg',
-    dimensions: '2940 × 1960',
-    fileSize: '1.9 MB',
-    format: 'JPEG',
-    dateTaken: 'December 10, 2023',
-    description: 'The magnificent aurora borealis dancing across a starry night sky, creating ribbons of green and blue light.'
   }
 ];
 
@@ -313,7 +313,7 @@ export default function Home() {
       <div className="absolute top-0 left-0 right-0 z-20 p-6">
         <div className="flex items-center justify-start">
           {/* Logo and Title */}
-          <div className="flex items-center space-x-3 glass-morphism rounded-xl px-4 py-2">
+          <div className="flex items-center space-x-3 bg-black bg-opacity-40 backdrop-blur-md rounded-xl px-4 py-2 border border-white border-opacity-20">
             <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
               <Eye className="text-white w-4 h-4" />
             </div>
@@ -322,11 +322,11 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Navigation Controls */}
+      {/* Navigation Controls - Left and Right */}
       <Button
         variant="ghost"
         size="lg"
-        className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 glass-morphism rounded-full w-12 h-12 text-white hover:bg-white hover:bg-opacity-20 transition-all duration-200 hover:scale-110 p-0"
+        className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-30 backdrop-blur-md rounded-full w-12 h-12 text-white hover:bg-black hover:bg-opacity-50 transition-all duration-200 hover:scale-110 p-0 border border-white border-opacity-20"
         onClick={prevImage}
       >
         <ChevronLeft className="w-6 h-6" />
@@ -335,98 +335,81 @@ export default function Home() {
       <Button
         variant="ghost"
         size="lg"
-        className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 glass-morphism rounded-full w-12 h-12 text-white hover:bg-white hover:bg-opacity-20 transition-all duration-200 hover:scale-110 p-0"
+        className="absolute right-20 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-30 backdrop-blur-md rounded-full w-12 h-12 text-white hover:bg-black hover:bg-opacity-50 transition-all duration-200 hover:scale-110 p-0 border border-white border-opacity-20"
         onClick={nextImage}
       >
         <ChevronRight className="w-6 h-6" />
       </Button>
 
-      {/* Bottom Controls */}
-      <div className="absolute bottom-0 left-0 right-0 z-20 p-6">
-        {/* Thumbnail Strip */}
-        <div className="mb-4">
-          <div className="glass-dark rounded-xl p-3">
-            <div className="flex items-center space-x-3 overflow-x-auto scrollbar-hide">
-              {SAMPLE_IMAGES.map((image, index) => (
-                <Button
-                  key={image.id}
-                  variant="ghost"
-                  className={`flex-shrink-0 w-16 h-12 rounded-lg overflow-hidden p-0 transition-all duration-200 ${
-                    index === currentIndex 
-                      ? 'thumbnail-active scale-105' 
-                      : 'opacity-70 hover:opacity-100'
-                  }`}
-                  onClick={() => selectImage(index)}
-                >
-                  <img
-                    src={image.url}
-                    alt={image.alt}
-                    className="w-full h-full object-cover"
-                  />
-                </Button>
-              ))}
-            </div>
-          </div>
+      {/* Right Side Controls - YouTube Shorts Style */}
+      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 flex flex-col items-center space-y-6">
+        {/* Play/Pause Button */}
+        <Button
+          variant="ghost"
+          size="lg"
+          className="bg-black bg-opacity-40 backdrop-blur-md rounded-full w-14 h-14 text-white hover:bg-black hover:bg-opacity-60 transition-all duration-200 hover:scale-110 p-0 border border-white border-opacity-20"
+          onClick={toggleAutoplay}
+        >
+          {isPlaying ? <Pause className="w-7 h-7" /> : <Play className="w-7 h-7" />}
+        </Button>
+        
+        {/* Zoom In */}
+        <Button
+          variant="ghost"
+          size="lg"
+          className="bg-black bg-opacity-40 backdrop-blur-md rounded-full w-12 h-12 text-white hover:bg-black hover:bg-opacity-60 transition-all duration-200 hover:scale-110 p-0 border border-white border-opacity-20"
+          onClick={zoomIn}
+        >
+          <ZoomIn className="w-5 h-5" />
+        </Button>
+
+        {/* Zoom Level Display */}
+        <div className="bg-black bg-opacity-40 backdrop-blur-md rounded-full px-3 py-2 text-white text-sm font-medium border border-white border-opacity-20">
+          {zoomLevel}%
         </div>
 
-        {/* Main Controls */}
-        <div className="flex items-center justify-between">
-          {/* Left Controls */}
-          <div className="flex items-center space-x-3">
-            {/* Play/Pause Button */}
-            <Button
-              variant="ghost"
-              size="lg"
-              className="glass-morphism rounded-full w-12 h-12 text-white hover:bg-white hover:bg-opacity-20 transition-all duration-200 p-0"
-              onClick={toggleAutoplay}
-            >
-              {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
-            </Button>
-            
-            {/* Zoom Controls */}
-            <div className="flex items-center space-x-2 glass-morphism rounded-full px-4 py-2">
+        {/* Zoom Out */}
+        <Button
+          variant="ghost"
+          size="lg"
+          className="bg-black bg-opacity-40 backdrop-blur-md rounded-full w-12 h-12 text-white hover:bg-black hover:bg-opacity-60 transition-all duration-200 hover:scale-110 p-0 border border-white border-opacity-20"
+          onClick={zoomOut}
+        >
+          <ZoomOut className="w-5 h-5" />
+        </Button>
+
+        {/* Speed Control */}
+        <Button
+          variant="ghost"
+          className="bg-black bg-opacity-40 backdrop-blur-md rounded-full px-4 py-2 text-white text-sm hover:bg-black hover:bg-opacity-60 transition-all duration-200 hover:scale-110 border border-white border-opacity-20 font-medium"
+          onClick={cyclePlaybackSpeed}
+        >
+          {playbackSpeed}x
+        </Button>
+      </div>
+
+      {/* Bottom Thumbnail Strip */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 p-6">
+        <div className="bg-black bg-opacity-40 backdrop-blur-md rounded-xl p-3 border border-white border-opacity-20">
+          <div className="flex items-center space-x-3 overflow-x-auto scrollbar-hide">
+            {SAMPLE_IMAGES.map((image, index) => (
               <Button
+                key={image.id}
                 variant="ghost"
-                size="sm"
-                className="text-white hover:text-blue-400 transition-colors p-1"
-                onClick={zoomOut}
+                className={`flex-shrink-0 w-16 h-12 rounded-lg overflow-hidden p-0 transition-all duration-200 border-2 ${
+                  index === currentIndex 
+                    ? 'border-blue-500 scale-105' 
+                    : 'border-transparent opacity-70 hover:opacity-100'
+                }`}
+                onClick={() => selectImage(index)}
               >
-                <ZoomOut className="w-4 h-4" />
+                <img
+                  src={image.url}
+                  alt={image.alt}
+                  className="w-full h-full object-cover rounded-lg"
+                />
               </Button>
-              <span className="text-white text-sm px-2">{zoomLevel}%</span>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-white hover:text-blue-400 transition-colors p-1"
-                onClick={zoomIn}
-              >
-                <ZoomIn className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="flex-1 mx-6">
-            <div className="glass-morphism rounded-full h-2 overflow-hidden">
-              <div 
-                className="bg-gradient-to-r from-blue-500 to-purple-600 h-full rounded-full transition-all duration-300"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Right Controls */}
-          <div className="flex items-center space-x-3">
-            {/* Speed Control */}
-            <Button
-              variant="ghost"
-              className="glass-morphism rounded-full px-4 py-2 text-white text-sm hover:bg-white hover:bg-opacity-20 transition-all duration-200"
-              onClick={cyclePlaybackSpeed}
-            >
-              {playbackSpeed}x
-            </Button>
-            
-
+            ))}
           </div>
         </div>
       </div>
