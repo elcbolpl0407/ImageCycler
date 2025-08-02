@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, ChevronLeft, ChevronRight, Play, Pause, ZoomIn, ZoomOut, Settings, Info, Expand, X, HelpCircle } from 'lucide-react';
+import { Eye, ChevronLeft, ChevronRight, Play, Pause, ZoomIn, ZoomOut, Settings, Info, Expand, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 
@@ -320,30 +320,11 @@ export default function Home() {
             <h1 className="text-white font-semibold text-lg">VisioSphere</h1>
           </div>
 
-          {/* Image Counter and Info */}
+          {/* Image Counter */}
           <div className="glass-morphism rounded-xl px-4 py-2 text-white">
-            <div className="flex items-center space-x-4">
-              <span className="text-sm opacity-80">
-                {currentIndex + 1} / {SAMPLE_IMAGES.length}
-              </span>
-              <div className="w-px h-4 bg-white opacity-30"></div>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-white hover:text-blue-400 transition-colors p-1"
-                onClick={toggleImageInfo}
-              >
-                <Info className="w-4 h-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-white hover:text-blue-400 transition-colors p-1"
-                onClick={toggleFullscreen}
-              >
-                <Expand className="w-4 h-4" />
-              </Button>
-            </div>
+            <span className="text-sm opacity-80">
+              {currentIndex + 1} / {SAMPLE_IMAGES.length}
+            </span>
           </div>
         </div>
       </div>
@@ -452,15 +433,7 @@ export default function Home() {
               {playbackSpeed}x
             </Button>
             
-            {/* Settings */}
-            <Button
-              variant="ghost"
-              size="lg"
-              className="glass-morphism rounded-full w-12 h-12 text-white hover:bg-white hover:bg-opacity-20 transition-all duration-200 p-0"
-              onClick={() => setShowKeyboardHints(true)}
-            >
-              <HelpCircle className="w-5 h-5" />
-            </Button>
+
           </div>
         </div>
       </div>
