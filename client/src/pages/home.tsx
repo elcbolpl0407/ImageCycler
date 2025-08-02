@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, ChevronLeft, ChevronRight, Play, Pause, ZoomIn, ZoomOut, Settings, Info, Expand, X } from 'lucide-react';
+import { Eye, Play, Pause, ZoomIn, ZoomOut, Settings, Info, Expand, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 
@@ -322,24 +322,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Navigation Controls - Left and Right */}
-      <Button
-        variant="ghost"
-        size="lg"
-        className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-30 backdrop-blur-md rounded-full w-12 h-12 text-white hover:bg-black hover:bg-opacity-50 transition-all duration-200 hover:scale-110 p-0 border border-white border-opacity-20"
-        onClick={prevImage}
-      >
-        <ChevronLeft className="w-6 h-6" />
-      </Button>
 
-      <Button
-        variant="ghost"
-        size="lg"
-        className="absolute right-20 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-30 backdrop-blur-md rounded-full w-12 h-12 text-white hover:bg-black hover:bg-opacity-50 transition-all duration-200 hover:scale-110 p-0 border border-white border-opacity-20"
-        onClick={nextImage}
-      >
-        <ChevronRight className="w-6 h-6" />
-      </Button>
 
       {/* Right Side Controls - YouTube Shorts Style */}
       <div className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 flex flex-col items-center space-y-6">
